@@ -16,11 +16,17 @@ st.write(
 )
 
 from pathlib import Path
+model_path = Path(__file__).resolve().parent / "models" / "hmm_package.pkl"
 
-model_path = Path("models") / "hmm_package.pkl"
-package = joblib.load(model_path)
 st.write("Model path:", model_path)
 st.write("File exists:", model_path.exists())
+
+if not model_path.exists():
+    st.error("hmm_package.pkl file not found!")
+    st.stop()
+
+package = joblib.load(model_path)
+
 models = package["models"]
 scaler = package["scaler"]
 activity_names = package["activity_names"]
