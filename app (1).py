@@ -15,9 +15,11 @@ st.write(
     "smartphone sensor data."
 )
 
-package =joblib.load(
-    "/content/drive/MyDrive/HMM_Human_Activity_Recognition/models/hmm_package.pkl"
-)
+from pathlib import Path
+
+model_path = Path(__file__).parent / "models" / "hmm_package.pkl"
+
+package = joblib.load(model_path)
 
 models = package["models"]
 scaler = package["scaler"]
