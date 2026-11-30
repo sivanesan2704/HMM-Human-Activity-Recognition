@@ -20,7 +20,7 @@ model_path = Path(__file__).resolve().parent / "models" / "hmm_package.pkl"
 
 st.write("Model path:", model_path)
 st.write("File exists:", model_path.exists())
-
+st.write("Available files:", [f.name for f in Path(__file__).resolve().parent.iterdir()])
 if not model_path.exists():
     st.error("hmm_package.pkl file not found!")
     st.stop()
