@@ -16,7 +16,7 @@ st.write(
 )
 
 from pathlib import Path
-model_path = Path(__file__).resolve().parent / "models" / "hmm_package.pkl"
+model_path = Path(__file__).resolve().parent / "hmm_package.pkl"
 
 st.write("Model path:", model_path)
 st.write("File exists:", model_path.exists())
